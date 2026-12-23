@@ -1,0 +1,303 @@
+{
+  "@@locale": "en",
+  "appTitle": "VerdantESP",
+  "appTagline": "Smart ESP32 Irrigation Control",
+  "loading": "Loading...",
+  "retry": "Retry",
+  "cancel": "Cancel",
+  "save": "Save",
+  "delete": "Delete",
+  "rename": "Rename",
+  "undo": "Undo",
+  "confirm": "Confirm",
+  "skip": "Skip",
+  "next": "Next",
+  "done": "Done",
+  "getStarted": "Get started",
+  "back": "Back",
+  "close": "Close",
+  "ok": "OK",
+
+  "onboardingMonitorTitle": "Monitor Soil in Real Time",
+  "onboardingMonitorDesc": "Track soil moisture, air temperature, humidity, and tank water levels directly from your ESP32 sensors in bright outdoor light.",
+  "onboardingControlTitle": "Control Watering Anywhere",
+  "onboardingControlDesc": "Toggle your water pump manually with built-in runtime safety limits or switch seamlessly to autonomous ESP32 irrigation.",
+  "onboardingAutomateTitle": "Automate Every Crop",
+  "onboardingAutomateDesc": "Set moisture thresholds, weekly watering schedules, and calibrate your capacitive sensors in two guided steps.",
+
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Sign in to monitor and manage your ESP32 irrigation zones.",
+  "emailLabel": "Email address",
+  "emailHint": "grower@farm.io",
+  "passwordLabel": "Password",
+  "passwordHint": "Enter your password",
+  "forgotPassword": "Forgot password?",
+  "loginButton": "Sign in",
+  "noAccountPrompt": "New to VerdantESP?",
+  "signUpLink": "Create account",
+  "emailRequired": "Email is required",
+  "emailInvalid": "Enter a valid email address",
+  "passwordRequired": "Password is required",
+  "passwordTooShort": "Password must be at least 6 characters",
+  "invalidCredentials": "Invalid email or password",
+
+  "signUpTitle": "Create account",
+  "signUpSubtitle": "Set up your grower profile to pair ESP32 irrigation controllers.",
+  "fullNameLabel": "Full name",
+  "fullNameHint": "Samir Haddad",
+  "nameRequired": "Name is required",
+  "confirmPasswordLabel": "Confirm password",
+  "passwordsDoNotMatch": "Passwords do not match",
+  "createAccountButton": "Create account",
+  "alreadyHaveAccount": "Already have an account?",
+  "loginLink": "Sign in",
+
+  "forgotPasswordTitle": "Reset password",
+  "forgotPasswordSubtitle": "Enter the email linked to your account and we will send reset instructions.",
+  "sendResetLink": "Send reset link",
+  "resetEmailSentTitle": "Check your inbox",
+  "resetEmailSentDesc": "We sent a password reset link to {email}.",
+  "@resetEmailSentDesc": {
+    "placeholders": {
+      "email": { "type": "String" }
+    }
+  },
+  "backToLogin": "Back to sign in",
+
+  "myDevicesTitle": "My Devices",
+  "addDevice": "Add device",
+  "devicesEmptyTitle": "No ESP32 controllers yet",
+  "devicesEmptyDesc": "Pair your first ESP32 irrigation controller over Bluetooth to start monitoring moisture and automating watering.",
+  "deviceOffline": "Offline",
+  "deviceOnline": "Online",
+  "lastSeenMinutes": "Last seen {minutes}m ago",
+  "@lastSeenMinutes": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "lastSeenJustNow": "Live",
+  "renameDeviceTitle": "Rename device",
+  "deviceNameLabel": "Device name",
+  "deleteDeviceTitle": "Remove device?",
+  "deleteDeviceMessage": "This will unlink {name} from your account. Local ESP32 schedules remain on the device.",
+  "@deleteDeviceMessage": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "deviceDeleted": "{name} removed",
+  "@deviceDeleted": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "deviceRenamed": "Device renamed to {name}",
+  "@deviceRenamed": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "wizardStepScanTitle": "Scan Nearby ESP32",
+  "wizardStepScanDesc": "Power on your irrigation controller and keep your phone within 3 meters for Bluetooth provisioning.",
+  "scanningBle": "Scanning via Bluetooth LE...",
+  "scanAgain": "Scan again",
+  "bleScanFailed": "Bluetooth scan timed out. Ensure Bluetooth is enabled and the ESP32 is in pairing mode.",
+  "signalStrength": "Signal {rssi} dBm",
+  "@signalStrength": {
+    "placeholders": {
+      "rssi": { "type": "int" }
+    }
+  },
+  "wizardStepWifiTitle": "Connect to Wi-Fi",
+  "wizardStepWifiDesc": "Select the 2.4 GHz Wi-Fi network your ESP32 will use to report sensor readings.",
+  "wifiSsidLabel": "Wi-Fi network (SSID)",
+  "wifiPasswordLabel": "Wi-Fi password",
+  "wifiConnectButton": "Provision device",
+  "wizardStepConnectingTitle": "Provisioning ESP32",
+  "connectingBleStep": "Handshaking over Bluetooth...",
+  "connectingWifiStep": "Sending Wi-Fi credentials to ESP32...",
+  "connectingCloudStep": "Verifying telemetry heartbeat...",
+  "provisioningFailed": "ESP32 could not join the Wi-Fi network. Check the password and 2.4 GHz band.",
+  "wizardStepSuccessTitle": "Controller Ready",
+  "wizardStepSuccessDesc": "Your ESP32 is online and streaming live soil readings. Name this zone and pick a crop icon.",
+  "plantTypeLabel": "Crop or zone icon",
+  "finishSetup": "Open dashboard",
+
+  "navDashboard": "Dashboard",
+  "navAutomation": "Automation",
+  "navHistory": "History",
+  "navSettings": "Settings",
+
+  "offlineBannerMessage": "Device offline — showing last known data",
+  "soilMoisture": "Soil Moisture",
+  "moistureDryStatus": "Soil is dry, watering soon",
+  "moistureOptimalStatus": "Soil moisture is optimal",
+  "moistureWetStatus": "Soil is saturated, watering paused",
+  "zoneDry": "Dry",
+  "zoneOptimal": "Optimal",
+  "zoneWet": "Wet",
+  "temperature": "Temperature",
+  "humidity": "Humidity",
+  "tankLevel": "Water Tank",
+  "tankLowWarning": "Low tank level",
+  "pumpStatus": "Pump Relay",
+  "pumpOn": "Running",
+  "pumpOff": "Idle",
+  "pumpPending": "Syncing...",
+  "quickActions": "Quick Actions",
+  "pumpToggleLabel": "Water Pump",
+  "modeAuto": "Auto",
+  "modeManual": "Manual",
+  "moisture24hPreview": "24h Moisture Trend",
+  "viewFullHistory": "Full history",
+  "switchDevice": "Switch device",
+  "allDevices": "All devices",
+
+  "pumpControlTitle": "Pump Control",
+  "pumpTapToStart": "Tap to start pump",
+  "pumpTapToStop": "Tap to stop pump",
+  "pumpCommandPending": "Waiting for ESP32 confirmation...",
+  "pumpDisabledAutoNotice": "Manual pump control is disabled while Auto mode is active. Switch to Manual mode to override.",
+  "manualDurationLabel": "Manual run duration",
+  "minutesShort": "{minutes} min",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "safetyLimitLabel": "Safety max runtime: {minutes} min",
+  "@safetyLimitLabel": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "remainingRuntime": "Auto-shutoff in {time}",
+  "@remainingRuntime": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "longRunConfirmTitle": "Start long manual watering?",
+  "longRunConfirmDesc": "You selected a {minutes}-minute manual run. Please confirm water tank capacity and drainage.",
+  "@longRunConfirmDesc": {
+    "placeholders": {
+      "minutes": { "type": "int" }
+    }
+  },
+  "startPump": "Start pump",
+  "pumpStartedSnackbar": "Pump confirmed ON by ESP32",
+  "pumpStoppedSnackbar": "Pump confirmed OFF by ESP32",
+
+  "automationTitle": "Automation",
+  "thresholdsSection": "Moisture Thresholds",
+  "startWateringBelow": "Start below {percent}%",
+  "@startWateringBelow": {
+    "placeholders": {
+      "percent": { "type": "int" }
+    }
+  },
+  "stopWateringAbove": "Stop above {percent}%",
+  "@stopWateringAbove": {
+    "placeholders": {
+      "percent": { "type": "int" }
+    }
+  },
+  "schedulesSection": "Watering Schedules",
+  "addSchedule": "Add schedule",
+  "editSchedule": "Edit schedule",
+  "noSchedulesTitle": "No schedules configured",
+  "noSchedulesDesc": "Add recurring morning or evening watering windows synced directly to the ESP32 clock.",
+  "scheduleDeleted": "Schedule removed",
+  "safetySection": "Pump Safety",
+  "maxPumpRuntimeLabel": "Max continuous runtime",
+  "calibrationSection": "Sensor Calibration",
+  "calibrationDesc": "Calibrate raw capacitive ADC readings for dry air and submerged water.",
+  "calStepDryTitle": "Step 1: Keep sensor dry",
+  "calStepDryDesc": "Wipe the moisture probe clean and hold it in dry air, then tap Capture.",
+  "calStepWetTitle": "Step 2: Submerge in water",
+  "calStepWetDesc": "Place the sensing tip in a cup of water up to the mark, then tap Capture.",
+  "captureReading": "Capture",
+  "rawAdcValue": "Raw ADC: {value}",
+  "@rawAdcValue": {
+    "placeholders": {
+      "value": { "type": "int" }
+    }
+  },
+  "calibrationSuccess": "Calibration complete! Dry: {dry} / Wet: {wet}",
+  "@calibrationSuccess": {
+    "placeholders": {
+      "dry": { "type": "int" },
+      "wet": { "type": "int" }
+    }
+  },
+  "recalibrate": "Recalibrate",
+  "unsavedChangesPrompt": "You have unsaved automation changes",
+  "saveChanges": "Save changes",
+  "automationSaved": "Automation settings synced to ESP32",
+
+  "historyTitle": "History & Analytics",
+  "range24h": "24h",
+  "range7d": "7d",
+  "range30d": "30d",
+  "thresholdLineLabel": "Start threshold",
+  "pumpActivityLog": "Pump Activity Log",
+  "exportCsv": "Export CSV",
+  "csvExportedSnackbar": "Exported {count} telemetry rows to CSV",
+  "@csvExportedSnackbar": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "historyEmptyTitle": "No telemetry recorded",
+  "historyEmptyDesc": "Sensor readings will appear here once your ESP32 completes its first sync interval.",
+  "triggerAuto": "Auto",
+  "triggerManual": "Manual",
+  "triggerSchedule": "Schedule",
+
+  "notificationsTitle": "Notifications",
+  "markAllRead": "Mark all read",
+  "allMarkedRead": "All alerts marked as read",
+  "notificationsEmptyTitle": "All clear",
+  "notificationsEmptyDesc": "No irrigation alerts or hardware warnings to review.",
+  "notificationPreferencesTitle": "Alert Preferences",
+  "prefDrySoil": "Dry soil threshold alerts",
+  "prefLowTank": "Low water tank warnings",
+  "prefDeviceOffline": "ESP32 offline alerts",
+  "prefSensorFailure": "Sensor fault detection",
+  "offlineTimeoutLabel": "Offline alert delay",
+  "preferencesSaved": "Notification preferences saved",
+
+  "settingsTitle": "Settings",
+  "editProfile": "Edit profile",
+  "appearanceSection": "Appearance & Locale",
+  "themeLabel": "Theme",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "languageLabel": "Language",
+  "temperatureUnitLabel": "Temperature unit",
+  "systemSection": "System",
+  "manageDevices": "Manage ESP32 devices",
+  "alertPreferences": "Alert preferences",
+  "aboutApp": "About VerdantESP",
+  "aboutDesc": "ESP32 Smart Irrigation controller UI v1.0.0. Built for high-visibility outdoor monitoring.",
+  "helpSupport": "Help & wiring guide",
+  "helpDesc": "Ensure soil probe is connected to GPIO 34, DHT22 to GPIO 4, and pump relay to GPIO 26.",
+  "logoutButton": "Log out",
+  "logoutConfirmTitle": "Log out?",
+  "logoutConfirmDesc": "You will need to sign in again to access your ESP32 controllers.",
+  "profileUpdated": "Profile updated",
+
+  "genericErrorTitle": "Could not load data",
+  "genericErrorDesc": "The controller did not respond in time. Check your connection and retry.",
+
+  "dayMon": "Mon",
+  "dayTue": "Tue",
+  "dayWed": "Wed",
+  "dayThu": "Thu",
+  "dayFri": "Fri",
+  "daySat": "Sat",
+  "daySun": "Sun"
+}

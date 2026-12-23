@@ -1,0 +1,6 @@
+{
+  "name": "VerdantESP Smart Irrigation",
+  "description": "ESP32 smart-irrigation Flutter UI architecture and live interactive mobile simulator with Riverpod, Material 3, EN/FR/AR RTL localization, and real-time telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
