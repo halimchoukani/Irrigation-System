@@ -1,13 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/config/backend_config.dart';
+import '../../../core/services/backend_providers.dart';
+import '../data/live_device_repository.dart';
 import '../data/mock_device_repository.dart';
 import '../domain/device.dart';
 import '../domain/device_repository.dart';
 
-final deviceRepositoryProvider = Provider<DeviceRepository>(
-  (ref) => MockDeviceRepository(),
-);
+final deviceRepositoryProvider = Provider<DeviceRepository>((ref) {
+  if (BackendConfig.useMockData) {
+    return MockDeviceRepository();
+  }
+  return LiveDeviceRepository(
+    rtdb: ref.watch(firebaseRtdbServiceProvider),
+    mqtt: ref.watch(mqttServiceProvider),
+  );
+});
 
-final selectedDeviceIdProvider = StateProvider<String?>((ref) => 'esp32_garden_01');
+final selectedDeviceIdProvider = StateProvider<String?>(
+  (ref) => BackendConfig.useMockData ? 'esp32_garden_01' : BackendConfig.deviceId,
+);
 
 final devicesProvider =
     AsyncNotifierProvider<DevicesController, List<IrrigationDevice>>(

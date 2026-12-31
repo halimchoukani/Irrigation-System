@@ -1,11 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/config/backend_config.dart';
+import '../../../core/services/backend_providers.dart';
+import '../data/live_automation_repository.dart';
 import '../data/mock_automation_repository.dart';
 import '../domain/automation_config.dart';
 import '../domain/automation_repository.dart';
 
-final automationRepositoryProvider = Provider<AutomationRepository>(
-  (ref) => MockAutomationRepository(),
-);
+final automationRepositoryProvider = Provider<AutomationRepository>((ref) {
+  if (BackendConfig.useMockData) {
+    return MockAutomationRepository();
+  }
+  return LiveAutomationRepository(
+    rtdb: ref.watch(firebaseRtdbServiceProvider),
+    mqtt: ref.watch(mqttServiceProvider),
+  );
+});
 
 final automationControllerProvider =
     AsyncNotifierProvider.family<AutomationController, AutomationState, String>(

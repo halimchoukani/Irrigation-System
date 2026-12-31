@@ -1,13 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/config/backend_config.dart';
+import '../../../core/services/backend_providers.dart';
 import '../../dashboard/application/dashboard_provider.dart';
 import '../../dashboard/domain/sensor_reading.dart';
+import '../data/live_control_repository.dart';
 import '../data/mock_control_repository.dart';
 import '../domain/control_repository.dart';
 import '../domain/pump_command.dart';
 
-final controlRepositoryProvider = Provider<ControlRepository>(
-  (ref) => MockControlRepository(ref.watch(mockSensorRepositoryInstanceProvider)),
-);
+final controlRepositoryProvider = Provider<ControlRepository>((ref) {
+  if (BackendConfig.useMockData) {
+    return MockControlRepository(
+      ref.watch(mockSensorRepositoryInstanceProvider),
+    );
+  }
+  return LiveControlRepository(
+    rtdb: ref.watch(firebaseRtdbServiceProvider),
+    mqtt: ref.watch(mqttServiceProvider),
+  );
+});
 
 final pumpControllerProvider =
     AsyncNotifierProvider.family<PumpController, PumpState, String>(

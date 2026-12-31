@@ -1,11 +1,19 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/config/backend_config.dart';
+import '../../../core/services/backend_providers.dart';
+import '../data/live_notification_repository.dart';
 import '../data/mock_notification_repository.dart';
 import '../domain/alert_item.dart';
 import '../domain/notification_repository.dart';
 
-final notificationRepositoryProvider = Provider<NotificationRepository>(
-  (ref) => MockNotificationRepository(),
-);
+final notificationRepositoryProvider = Provider<NotificationRepository>((ref) {
+  if (BackendConfig.useMockData) {
+    return MockNotificationRepository();
+  }
+  return LiveNotificationRepository(
+    rtdb: ref.watch(firebaseRtdbServiceProvider),
+  );
+});
 
 final alertsControllerProvider =
     AsyncNotifierProvider<AlertsController, List<AlertItem>>(
