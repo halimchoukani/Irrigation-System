@@ -93,6 +93,12 @@ class DevicesScreen extends ConsumerWidget {
         actions: [
           IconButton(
             constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            tooltip: 'ESP32 Bluetooth',
+            onPressed: () => context.push('/bluetooth'),
+            icon: const Icon(Icons.bluetooth_rounded),
+          ),
+          IconButton(
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
             onPressed: () => context.push('/notifications'),
             icon: const Icon(Icons.notifications_outlined),
           ),

@@ -1,0 +1,1 @@
+ E:\\Smart\ irrigation\ system\\Irrigation-System\\.dart_tool\\flutter_build\\aedd2880448e1b479561d74e829dd724\\native_assets.json: 

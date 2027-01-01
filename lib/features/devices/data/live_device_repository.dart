@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/config/backend_config.dart';
+import '../../../core/services/esp32_ble_service.dart';
 import '../../../core/services/firebase_rtdb_service.dart';
 import '../../../core/services/mqtt_service.dart';
 import '../domain/device.dart';
@@ -11,11 +12,14 @@ class LiveDeviceRepository implements DeviceRepository {
   LiveDeviceRepository({
     required FirebaseRtdbService rtdb,
     required IrrigationMqttService mqtt,
+    required Esp32BleService ble,
   })  : _rtdb = rtdb,
-        _mqtt = mqtt;
+        _mqtt = mqtt,
+        _ble = ble;
 
   final FirebaseRtdbService _rtdb;
   final IrrigationMqttService _mqtt;
+  final Esp32BleService _ble;
 
   static const _storageKey = 'verdant_live_devices_v1';
 
@@ -112,20 +116,13 @@ class LiveDeviceRepository implements DeviceRepository {
   }
 
   @override
-  Future<List<DiscoveredBleDevice>> scanBleDevices() async {
-    await Future<void>.delayed(const Duration(milliseconds: 900));
-    return [
-      DiscoveredBleDevice(
-        macAddress: '24:6F:28:9A:1C:04',
-        advertisedName: 'ESP32-${BackendConfig.deviceId}',
-        rssi: -52,
-      ),
-    ];
+  Future<List<DiscoveredBleDevice>> scanBleDevices() {
+    return _ble.scanForDevices();
   }
 
   @override
   Future<List<String>> scanWifiNetworks() async {
-    await Future<void>.delayed(const Duration(milliseconds: 400));
+    await Future<void>.delayed(const Duration(milliseconds: 200));
     return const ['Local_WiFi_2.4G'];
   }
 
@@ -136,14 +133,16 @@ class LiveDeviceRepository implements DeviceRepository {
     required String wifiPassword,
   }) async* {
     yield 'ble_handshake';
-    await Future<void>.delayed(const Duration(milliseconds: 500));
+    await _ble.connect(bleDevice.macAddress);
+
     yield 'wifi_credentials';
-    await Future<void>.delayed(const Duration(milliseconds: 500));
-    if (wifiPassword.trim().length < 4) {
-      throw Exception('Wi-Fi authentication failed');
-    }
+    await _ble.sendWifiCredentials(
+      ssid: ssid,
+      password: wifiPassword,
+    );
+
     yield 'telemetry_check';
-    await Future<void>.delayed(const Duration(milliseconds: 500));
+    await Future<void>.delayed(const Duration(milliseconds: 600));
   }
 
   @override

@@ -1,3 +1,6 @@
-2026/12/23-19:55:23.966 49bc Reusing MANIFEST C:\Users\Focus\AppData\Local\Temp\flutter_tools.f63f2242\flutter_tools_chrome_device.5fddc328\Default\Local Storage\leveldb/MANIFEST-000001
-2026/12/23-19:55:23.969 49bc Recovering log #3
-2026/12/23-19:55:23.973 49bc Reusing old log C:\Users\Focus\AppData\Local\Temp\flutter_tools.f63f2242\flutter_tools_chrome_device.5fddc328\Default\Local Storage\leveldb/000003.log 
+2027/01/01-16:25:52.971 5dac Recovering log #3
+2027/01/01-16:25:52.971 5dac Level-0 table #5: started
+2027/01/01-16:25:52.977 5dac Level-0 table #5: 120 bytes OK
+2027/01/01-16:25:52.999 5dac Delete type=0 #3
+2027/01/01-16:25:52.999 5dac Delete type=3 #1
+2027/01/01-16:25:52.999 5dac Delete type=3 #2

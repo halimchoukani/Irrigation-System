@@ -8,6 +8,10 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
 	<string>Verdant Esp</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Verdant ESP uses Bluetooth to discover, provision, and control your ESP32 irrigation device.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Verdant ESP uses Bluetooth to communicate with your ESP32 irrigation device.</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

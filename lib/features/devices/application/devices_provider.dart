@@ -13,6 +13,7 @@ final deviceRepositoryProvider = Provider<DeviceRepository>((ref) {
   return LiveDeviceRepository(
     rtdb: ref.watch(firebaseRtdbServiceProvider),
     mqtt: ref.watch(mqttServiceProvider),
+    ble: ref.watch(esp32BleServiceProvider),
   );
 });
 

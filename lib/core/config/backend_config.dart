@@ -84,6 +84,40 @@ abstract final class BackendConfig {
       firebaseDatabaseUrl.isNotEmpty &&
       !firebaseDatabaseUrl.contains('YOUR_PROJECT_ID');
 
+  // Optional BLE GATT UUIDs for direct ESP32 Bluetooth provisioning & control.
+  // Override these in `.env` to match your ESP32 firmware UUIDs.
+  static String get bleServiceUuid => _read(
+        'BLE_SERVICE_UUID',
+        const String.fromEnvironment(
+          'BLE_SERVICE_UUID',
+          defaultValue: '4fafc201-1fb5-459e-8fcc-c5c9c331914b',
+        ),
+      );
+
+  static String get bleWifiCredentialsCharUuid => _read(
+        'BLE_WIFI_CHAR_UUID',
+        const String.fromEnvironment(
+          'BLE_WIFI_CHAR_UUID',
+          defaultValue: 'beb5483e-36e1-4688-b7f5-ea07361b26a8',
+        ),
+      );
+
+  static String get bleCommandCharUuid => _read(
+        'BLE_COMMAND_CHAR_UUID',
+        const String.fromEnvironment(
+          'BLE_COMMAND_CHAR_UUID',
+          defaultValue: 'beb5483e-36e1-4688-b7f5-ea07361b26a9',
+        ),
+      );
+
+  static String get bleTelemetryCharUuid => _read(
+        'BLE_TELEMETRY_CHAR_UUID',
+        const String.fromEnvironment(
+          'BLE_TELEMETRY_CHAR_UUID',
+          defaultValue: 'beb5483e-36e1-4688-b7f5-ea07361b26aa',
+        ),
+      );
+
   static String telemetryTopic(String id) => 'irrigation/$id/telemetry';
   static String commandsTopic(String id) => 'irrigation/$id/commands';
   static String commandResultTopic(String id) => 'irrigation/$id/command_result';

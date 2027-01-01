@@ -12,6 +12,7 @@ import '../features/automation/presentation/automation_screen.dart';
 import '../features/control/presentation/pump_control_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/devices/presentation/add_device_wizard_screen.dart';
+import '../features/devices/presentation/bluetooth_connection_screen.dart';
 import '../features/devices/presentation/devices_screen.dart';
 import '../features/history/presentation/history_screen.dart';
 import '../features/notifications/presentation/notification_preferences_screen.dart';
@@ -79,6 +80,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/add-device',
         builder: (_, __) => const AddDeviceWizardScreen(),
+      ),
+      GoRoute(
+        path: '/bluetooth',
+        builder: (_, __) => const BluetoothConnectionScreen(),
       ),
       GoRoute(
         path: '/pump-control/:deviceId',
